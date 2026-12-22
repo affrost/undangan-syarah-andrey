@@ -20,6 +20,8 @@ function tata(){const W=hero.clientWidth,H=hero.clientHeight;S=Math.max(W/1080,H
   const pw=Math.min(W*.84,860*S),pt=H*.17;Object.assign(pn.style,{width:pw+'px',left:(W-pw)/2+'px',top:pt+'px',height:H-pt+'px'});letak()}
 function letak(){const y=Math.min(scrollY,innerHeight);N.forEach(({l,o})=>{const m=MASUK[l.m]||[0,0];let dx=0,dy=0,z=1;if(!buka){dx=m[0]*S*1.6;dy=m[1]*S*1.6;if(l.m=='far'){z=1.7;dy=150*S}}dy+=y*(.5-(l.d||0));o.style.transform=`translate(${dx}px,${dy}px) rotate(${l.r||0}deg) scale(${(l.f?-1:1)*l.s*z},${l.s*z})`})}
 tata();addEventListener('resize',tata);let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;if(scrollY<innerHeight*1.1)letak()})},{passive:true});
+// Sampul mulai bergerak setelah gambarnya siap (paling lama 3 detik)
+Promise.race([Promise.all([...document.querySelectorAll('.condong img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]).then(()=>B.classList.add('mulai'));
 $('#bukaBtn').onclick=()=>{putar();scrollTo(0,0);N.forEach(({l,o})=>o.style.transition=`transform ${l.m=='far'?4.2:2.4}s cubic-bezier(.16,.75,.2,1) ${l.t||0}s`);buka=1;B.classList.add('buka');letak();setTimeout(()=>N.forEach(({o})=>o.style.transition=''),5200)};
 new IntersectionObserver(e=>hero.classList.toggle('diam',!e[0].isIntersecting)).observe(hero);
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('tampak')),{threshold:.12});document.querySelectorAll('.muncul').forEach(e=>io.observe(e));
