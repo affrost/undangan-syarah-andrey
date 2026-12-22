@@ -1,6 +1,6 @@
 // ====== ISI CERITA KAMI ======  dialog = balon percakapan, chat = pesan di handphone (dari 0 Andrey, 1 Syarah)
 const CERITA=[
-{n:"kenalan",kapan:"Tahun 2024",judul:"Pandangan Pertama",teks:"Suatu hari, Andrey tidak sengaja melihat Syarah lewat di depan rumahnya. Ia jatuh cinta pada pandangan pertama. Sejak saat itu, Andrey ingin mengenalnya lebih jauh."},
+{n:"kenalan",lama:13.5,kapan:"Tahun 2024",judul:"Pandangan Pertama",teks:"Suatu hari, Andrey tidak sengaja melihat Syarah lewat di depan rumahnya. Ia jatuh cinta pada pandangan pertama. Sejak saat itu, Andrey ingin mengenalnya lebih jauh."},
 {n:"kucing",kapan:"Awal kedekatan kami",judul:"Berawal dari Kucing",teks:"Andrey bercerita tentang Odette, kucingnya yang berbulu lebat. Syarah suka sekali kucing, jadi obrolan kami terus berlanjut. Kini Odette sudah tiada, tapi ia selalu jadi bagian cerita kami."},
 {n:"jarak",kapan:"Masih di tahun 2024",judul:"Rantau Prapat dan Aceh",teks:"Syarah masih kuliah di Universitas Malikussaleh. Sekitar delapan bulan kami saling menjaga dari jauh, dan berkumpul bersama keluarganya saat ia pulang.",lama:15,chat:[[0,"Gimana harinya, Dek? Ngapain aja tadi?"],[1,"Hari ini cukup melelahkan, Bang."],[0,"Istirahat ya, jangan lupa makan."],[1,"Iya, Abang juga ya."]]},
 {n:"sendiri",kapan:"Tahun 2025",judul:"Berjalan Masing-Masing",teks:"Kami sempat menempuh jalan sendiri-sendiri. Setahun lebih itu memberi kami waktu untuk tumbuh dan lebih siap."},
