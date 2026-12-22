@@ -1,10 +1,11 @@
 // ====== ISI CERITA KAMI ======  g = jumlah lapisan gambar, dialog = balon percakapan
 const CERITA=[
-{n:"kenalan",g:3,kapan:"Tahun 2024",judul:"Dikenalkan oleh Mama",teks:"Mama Syarah memperkenalkan putrinya kepada Andrey. Ternyata rumah kami berdekatan. Setiap pulang, Syarah pasti melewati depan rumah Andrey."},
+{n:"kenalan",g:0,kapan:"Tahun 2024",judul:"Dikenalkan oleh Mama",teks:"Mama Syarah memperkenalkan putrinya kepada Andrey. Ternyata rumah kami berdekatan. Setiap pulang, Syarah pasti melewati depan rumah Andrey."},
+{n:"kucing",g:0,kapan:"Awal kedekatan kami",judul:"Berawal dari Kucing",teks:"Obrolan pertama kami banyak tentang kucing. Andrey punya Odettee yang berbulu lebat, dan Syarah juga punya kucing. Dari situ kami jadi dekat."},
 {n:"jarak",g:4,kapan:"Masih di tahun 2024",judul:"Rantau Prapat dan Aceh",teks:"Syarah masih kuliah di Universitas Malikussaleh. Sekitar delapan bulan kami saling menjaga dari jauh, dan berkumpul bersama keluarganya saat ia pulang."},
 {n:"sendiri",g:2,kapan:"Tahun 2025",judul:"Berjalan Masing-Masing",teks:"Kami sempat menempuh jalan sendiri-sendiri. Setahun lebih itu memberi kami waktu untuk tumbuh dan lebih siap."},
 {n:"pesta",g:3,kapan:"Agustus 2026",judul:"Bertemu Lagi di Sebuah Pesta",teks:"Andrey diundang ke pernikahan saudara Syarah dan disambut hangat keluarganya. Di sana Syarah hadir dengan gaun yang cantik.",dialog:["Nikahlah, Dek.","Abang lah duluan."]},
-{n:"restu",g:3,kapan:"Beberapa hari kemudian",judul:"Restu Mama",teks:"Di Kisaran, Andrey bertanya kepada mamanya. Jawabannya datang tanpa ragu. Hari itu juga Andrey menelepon Syarah dan mengajaknya menikah.",dialog:["Kalau sama Nurul, kayak mana, Mak?","Ya udah, ayolah. Itu udah izin Allah."],balik:1},
+{n:"restu",g:4,kapan:"Beberapa hari kemudian",judul:"Restu Mama",teks:"Di Kisaran, Andrey bertanya kepada mamanya. Jawabannya datang tanpa ragu. Hari itu juga Andrey menelepon Syarah dan mengajaknya menikah.",dialog:["Kalau sama Nurul, kayak mana, Mak?","Ya udah, ayolah. Itu udah izin Allah."]},
 {n:"lamaran",g:3,kapan:"26 Desember 2026",judul:"Lamaran",teks:"Kedua keluarga bertemu, dan niat baik kami disampaikan dengan resmi."},
 {n:"menikah",g:3,kapan:"15 Mei 2027",judul:"Memulai Lagi, Bersama",teks:"Lagu kami “Starting Over Again”, artinya memulai lagi dari awal. Insyaallah, di hari ini kami memulainya sebagai suami dan istri."}
 ];
