@@ -1,10 +1,7 @@
 // ====== UBAH DATA UNDANGAN DI SINI ======
 const DATA = {
-  // Lagu: kode video YouTube resmi (bagian setelah v=). Kosongkan "" untuk tanpa lagu
-  lagu: "MpuyU3lPbsw",
-  // Kata-kata yang naik satu per satu saat lagu diputar. Setiap baris tampil "detikPerBaris" detik
-  detikPerBaris: 5,
-  baris: ["Dulu, rumah kita berdekatan", "Mama yang mengenalkan", "Kita belajar menunggu", "dari Rantau Prapat ke Aceh", "Lalu kita berjalan", "di jalan masing-masing", "Sampai sebuah pesta", "mempertemukan kita lagi", "Ada restu Mama", "ada izin Allah", "dan di sini kita", "memulai lagi, bersama"],
+  // Musik latar: ganti "berkas" dengan nama file lagu di folder ini (misalnya "lagu.mp3"), lalu ubah judulnya
+  musik: { berkas: "musik-pengiring.mp3", judul: "Musik Pengiring", oleh: "Piano" },
   // Titik lokasi acara (lintang, bujur)
   lokasi: [2.0811003, 99.8376089],
   // RSVP: alamat Google Form dan kode kolomnya (jawaban masuk ke Google Sheets)
