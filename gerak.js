@@ -18,7 +18,7 @@ function titik(j){const c=document.createElement('canvas'),n=c.width=c.height=j=
  if(j==4){x.fillStyle='#f3c3c4';x.strokeStyle='#d58f95';x.lineWidth=3;x.beginPath();x.moveTo(20,64);x.bezierCurveTo(30,14,92,14,110,58);x.bezierCurveTo(92,104,36,108,20,64);x.fill();x.stroke()}
  if(j==5){x.fillStyle='#ff9a4a';x.beginPath();x.arc(m,m,112,0,7);x.fill();x.save();x.clip();for(let i=0;i<420;i++){x.strokeStyle=`rgba(${i%2?'255,190,110':'232,98,44'},.22)`;x.lineWidth=1.5+i%3;const a=acak(i)*256,b=acak(i+500)*256;x.beginPath();x.moveTo(a-26,b+10);x.lineTo(a+26,b-10);x.stroke()}x.restore();x.strokeStyle='rgba(214,96,44,.55)';x.lineWidth=3;x.beginPath();x.arc(m,m,111,0,7);x.stroke()}
  return c}
-const ambil=f=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=f+'?v=1d92b0'});
+const ambil=f=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=f+'?v=0ed9db'});
 function siapkan(n){if(muat[n])return muat[n];const D=DATA_G[n],bg=D.bg||[{f:'gerak-'+n+'-latar.webp',x:0,y:0,w:W,h:H,p:n=='sendiri'?.12:.55}],ex=n=='jarak'?['gerak-pesawat.webp','gerak-hati.webp']:n=='sendiri'&&!D.bg?['gerak-sendiri-bukit.webp']:[];
  return muat[n]=Promise.all([ambil('gerak-'+n+'.webp'),...bg.map(b=>ambil(b.f)),...ex.map(ambil)]).then(im=>{const s={n,tx:tekstur(im[0]),D,L:{}};s.bg=bg.map((b,i)=>({...b,tx:tekstur(im[i+1])}));s.x=im.slice(1+bg.length).map(tekstur);D.l.forEach(l=>{(s.L[l.c]=s.L[l.c]||[]).push(l)});return s}).catch(e=>{delete muat[n];throw e})}
 // ---- menggambar
