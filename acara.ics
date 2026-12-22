@@ -6,12 +6,12 @@ METHOD:PUBLISH
 BEGIN:VEVENT
 UID:pernikahan-syarah-andrey-20270515@affrost.github.io
 DTSTAMP:20261222T090000Z
-DTSTART;VALUE=DATE:20270515
-DTEND;VALUE=DATE:20270516
+DTSTART:20270515T020000Z
+DTEND:20270515T140000Z
 SUMMARY:Pernikahan Syarah & Andrey
-LOCATION:Jalan Pasar Lama\, Gang Indah\, Rantau Prapat
+LOCATION:Jalan H. Adam Malik\, Jalan Pasar Lama\, Gang Indah\, Rantau Prapat
 GEO:2.0811003;99.8376089
-DESCRIPTION:Undangan pernikahan Syarah Nurul Efendi dan Andrey Akbar Pradana.
+DESCRIPTION:Akad Nikah 09.00 WIB\, Resepsi 10.00 sampai 21.00 WIB. Undangan pernikahan Syarah Nurul Efendi dan Andrey Akbar Pradana.
 BEGIN:VALARM
 TRIGGER:-P1D
 ACTION:DISPLAY
