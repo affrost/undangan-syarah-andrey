@@ -1,0 +1,20 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pembuat link tamu</title><style>
+@font-face{font-family:Marcellus;src:url(huruf-marcellus.woff2)}*{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#3a1a21;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 18px 80px}h1{font:400 32px/1.15 Marcellus,serif;color:#6a1a2c;margin:0 0 8px}label{font-weight:600;display:block;margin:22px 0 6px}textarea{width:100%;font:16px/1.5 inherit;padding:14px;border:1px solid #b9a58c;border-radius:14px;background:#fff;color:inherit}#d{height:180px}#t{height:190px}ul{list-style:none;padding:0;margin:26px 0}li{background:#fff;border:1px solid #e0d2bf;border-radius:16px;padding:16px;margin-bottom:10px;display:grid;gap:10px}li.ok{background:#e3eee5}b{font-size:18px}small{word-break:break-all;color:#6d5a4c;font-size:14px}.b{display:flex;gap:8px;flex-wrap:wrap}a,button{font:600 15px/1 inherit;font-family:inherit;border:0;border-radius:99px;padding:14px 18px;min-height:44px;background:#6a1a2c;color:#fff;text-decoration:none;cursor:pointer}a.w{background:#1c7a4a}a.o{background:#ecd9b8;color:#3a1a21}</style></head><body><main>
+<h1>Pembuat link tamu</h1><p>Tempel daftar tamu, satu baris satu tamu. Nomor WhatsApp boleh ditambahkan setelah koma. Daftar ini hanya tersimpan di browser kamu.</p>
+<label for="d">Daftar tamu</label><textarea id="d" placeholder="Budi Santoso, 081234567890&#10;Ibu Rina dan Keluarga"></textarea>
+<label for="t">Isi pesan ({nama} dan {link} terisi otomatis)</label><textarea id="t">Assalamu'alaikum warahmatullahi wabarakatuh
+
+Kepada Yth. {nama}
+
+Dengan memohon rahmat Allah, kami mengundang Anda hadir di pernikahan kami, Syarah & Andrey, pada Sabtu, 15 Mei 2027.
+
+Undangan lengkap:
+{link}
+
+Terima kasih atas doa dan kehadirannya.</textarea>
+<ul id="u"></ul></main><script>
+const $=i=>document.getElementById(i),S={g:k=>{try{return localStorage.getItem(k)}catch{}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};if(S.g('d'))$('d').value=S.g('d');if(S.g('t'))$('t').value=S.g('t');
+const K=new URLSearchParams(location.search).get('k')||S.g('k')||'';if(K)S.s('k',K);const dasar=new URL('./',location.href).href;
+function r(){S.s('d',$('d').value);S.s('t',$('t').value);$('u').textContent='';$('d').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?)[,;\t]\s*([+\d][\d\s-]{7,})$/),n=(m?m[1]:x).trim(),w=m?m[2].replace(/\D/g,'').replace(/^0/,'62'):'',l=dasar+'?to='+encodeURIComponent(n).replace(/%20/g,'+')+(K?'&k='+K:''),p=$('t').value.replaceAll('{nama}',n).replaceAll('{link}',l),li=document.createElement('li');
+li.innerHTML='<b></b><small></small><div class="b"><a class="w" target="_blank" rel="noopener">Kirim WhatsApp</a><button>Salin pesan</button><a class="o" target="_blank" rel="noopener">Lihat undangan</a></div>';li.querySelector('b').textContent=n;li.querySelector('small').textContent=l;const[a,o]=li.querySelectorAll('a');a.href='https://wa.me/'+w+'?text='+encodeURIComponent(p);o.href=l;a.onclick=()=>li.classList.add('ok');li.querySelector('button').onclick=async e=>{await navigator.clipboard.writeText(p);e.target.textContent='Tersalin'};$('u').append(li)})}
+$('d').oninput=$('t').oninput=r;r()</script></body></html>
