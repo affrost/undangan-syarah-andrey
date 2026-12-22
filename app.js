@@ -26,6 +26,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.cla
 // Hiasan bunga di tiap bagian: [bagian, aset, lebar px, posisi css, rotasi, balik]
 [['#ayat','ranting-emas',110,'left:-26px;bottom:20px',18],['#ayat','peoni-merah-muda',150,'left:-62px;bottom:-34px',0],['#ayat','lili-1',140,'left:36px;bottom:-54px',-8],['#ayat','ranting-hijau',120,'right:-30px;bottom:10px',-16,1],['#ayat','kembang-sepatu-1',140,'right:-56px;bottom:-34px',0],['#ayat','peoni-hijau',120,'right:44px;bottom:-60px',0],
  ['#mem','ranting-hijau',130,'left:-44px;top:240px',30],['#mem','bunga-kecil-emas',120,'left:-46px;top:330px',34],['#mem','ranting-emas',120,'right:-40px;top:800px',-30,1],['#mem','bunga-kecil-putih',130,'right:-46px;top:900px',-34],
+ ['#cerita','ranting-emas',110,'right:-40px;top:-20px',-32,1],['#cerita','bunga-kecil-putih',110,'left:-48px;top:-10px',30],['#lagu','ranting-hijau',120,'left:-40px;top:6px',26],['#lagu','bunga-kecil-emas',110,'right:-44px;top:0',-30],
  ['#doa','daun-besar',70,'right:-22px;top:20px',-60],['#doa','lili-2',130,'right:-56px;top:-14px',-20],['#doa','ranting-emas',90,'left:-34px;top:40px',38],
  ['#rsvp','peoni-putih',150,'right:-66px;top:-60px',0],['#rsvp','kembang-sepatu-2',120,'left:-58px;top:-40px',0],
  ['#hadiah','ranting-hijau',150,'left:-24px;bottom:30px',12],['#hadiah','ranting-emas',130,'left:70px;bottom:30px',10],['#hadiah','ranting-hijau',150,'right:-24px;bottom:30px',-12,1],['#hadiah','ranting-emas',130,'right:70px;bottom:30px',-10,1],['#hadiah','kuncup-lili',60,'left:46%;bottom:60px',4],['#hadiah','peoni-merah-muda',190,'left:-60px;bottom:-60px',0],['#hadiah','peoni-hijau',170,'right:-50px;bottom:-60px',0],['#hadiah','kembang-sepatu-1',160,'left:74px;bottom:-56px',-12],['#hadiah','lili-1',190,'right:62px;bottom:-60px',10],['#hadiah','peoni-putih',120,'left:42%;bottom:-50px',0]
@@ -40,20 +41,38 @@ const kunci=new URLSearchParams(location.search).get('k');
 async function bukaNomor(){if(!kunci||!crypto.subtle)return[];try{const[s,i,c]=DATA.terkunci.split('.').map(x=>Uint8Array.from(atob(x),q=>q.charCodeAt())),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(kunci),'PBKDF2',false,['deriveKey']),K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:i},K,c)))}catch{return[]}}
 bukaNomor().then(no=>DATA.rekening.forEach((nama,i)=>{const n=no[i],k=document.createElement('div');k.innerHTML='<div class="kartu"><div class="bank"><span>BANK BRI</span><span>Debit</span></div><div class="chip"></div><p class="no"></p><p class="an"></p></div><button class="salin" type="button"></button>';k.querySelector('.no').textContent=n||'•••• •• •••••• •• •';k.querySelector('.an').textContent='a.n. '+nama;const b=k.querySelector('button');b.textContent=n?'Salin Nomor':'Nomor ada di link undanganmu';b.disabled=!n;b.onclick=async()=>{try{await navigator.clipboard.writeText(n.replace(/\D/g,''));b.textContent='Tersalin'}catch{b.textContent=n}setTimeout(()=>b.textContent='Salin Nomor',2000)};$('#kartu').append(k)}));
 
-// Lagu: pemutar resmi YouTube, mulai saat "Buka Undangan" ditekan
-let yt=null,siap=0,mau=0;const tm=$('#musik');
+// Lagu: suara dari pemutar resmi YouTube, tombol dan bar buatan sendiri
+let yt=null,siap=0,mau=0,main=0,geser=0,barisKini=-1;const tm=$('#musik'),mk=$('#mainkan'),bar=$('#bar'),lirik=$('#lirik');
 function putar(){mau=1;if(siap){yt.unMute();yt.setVolume(60);yt.playVideo()}}
 function hening(){mau=0;if(siap)yt.pauseVideo()}
-function tandai(on){tm.setAttribute('aria-pressed',on);tm.setAttribute('aria-label',on?'Matikan lagu':'Putar lagu')}
+function tandai(on){main=on;tm.setAttribute('aria-pressed',!!on);mk.classList.toggle('on',!!on);for(const b of[tm,mk])b.setAttribute('aria-label',on?'Jeda lagu':'Putar lagu');if(on)gerak()}
+const jam=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`;
+// Kata naik satu per satu dari bawah
+const P=DATA.baris.map(t=>{const p=document.createElement('p');t.split(' ').forEach(k=>{const s=document.createElement('span');s.textContent=k;p.append(s,' ')});lirik.append(p);return p});
+function tampil(t){const D=DATA.detikPerBaris,n=P.length,k=Math.floor(t/D)%n,u=t%D;
+  if(k!=barisKini){barisKini=k;P.forEach((p,i)=>{const d=(k-i+n)%n;p.className=d==0?'kini':d==1&&t>=D?'lalu':d==2&&t>=2*D?'pergi':'';if(d!=1&&d!=2)for(const s of p.children)s.classList.remove('naik')})}
+  const w=P[k].children,jarak=Math.min(.55,(D-1.6)/w.length);for(let i=0;i<w.length;i++)w[i].classList.toggle('naik',u>=.25+i*jarak)}
+function segar(){const d=yt.getDuration()||0,t=yt.getCurrentTime()||0;if(!geser&&d){bar.value=t/d*1000;bar.style.setProperty('--p',t/d*100+'%');$('#wk').textContent=jam(t);$('#wt').textContent=jam(d)}tampil(t)}
+function gerak(){if(!main)return;segar();setTimeout(gerak,120)}
+tampil(4);
+function tanpaLagu(){$('#pemain').hidden=true;tm.style.display='none'}
 if(DATA.lagu){
-  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('pemutar',{host:'https://www.youtube-nocookie.com',videoId:DATA.lagu,playerVars:{playsinline:1,rel:0},events:{
-    onReady:()=>{siap=1;if(mau)putar()},
-    onStateChange:e=>{if(e.data==0&&mau){yt.seekTo(0);yt.playVideo()}else if(e.data==1){mau=1;tandai(true)}else if(e.data==2)tandai(false)},
-    onError:()=>{$('#lagu').hidden=true;tm.hidden=true;tm.style.display='none'}}})};
-  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('#lagu').hidden=true;tm.style.display='none'};document.head.append(s);
-  tm.onclick=()=>{if(tm.getAttribute('aria-pressed')=='true')return hening();putar();
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('pemutar',{width:200,height:200,host:'https://www.youtube-nocookie.com',videoId:DATA.lagu,playerVars:{playsinline:1,rel:0,controls:0,disablekb:1,fs:0,iv_load_policy:3},events:{
+    onReady:()=>{siap=1;$('#wt').textContent=jam(yt.getDuration()||0);if(mau)putar()},
+    onStateChange:e=>{if(e.data==0){if(mau){yt.seekTo(0);yt.playVideo()}else tandai(0)}else if(e.data==1){mau=1;tandai(1)}else if(e.data==2)tandai(0)},
+    onError:tanpaLagu}})};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=tanpaLagu;document.head.append(s);
+  const tekan=()=>{if(main)return hening();putar();
     // Beberapa HP hanya mengizinkan lagu diputar dari pemutarnya langsung
-    setTimeout(()=>{if(mau&&tm.getAttribute('aria-pressed')!='true')$('#lagu').scrollIntoView({block:'center'})},2500)};
+    setTimeout(()=>{if(mau&&!main)$('#pemain').scrollIntoView({block:'center'})},2500)};
+  tm.onclick=tekan;mk.onclick=tekan;
+  bar.oninput=()=>{geser=1;const d=siap?yt.getDuration():0;bar.style.setProperty('--p',bar.value/10+'%');$('#wk').textContent=jam(d*bar.value/1000)};
+  bar.onchange=()=>{if(siap){const t=yt.getDuration()*bar.value/1000;yt.seekTo(t,true);tampil(t)}geser=0};
   // Berhenti saat tamu pindah aplikasi, lanjut saat kembali
-  let jeda=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){jeda=tm.getAttribute('aria-pressed')=='true';if(jeda)yt.pauseVideo()}else if(jeda){jeda=0;yt.playVideo()}});
-}else{$('#lagu').hidden=true;tm.style.display='none'}
+  let jeda=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){jeda=main;if(jeda)yt.pauseVideo()}else if(jeda){jeda=0;yt.playVideo()}});
+}else tanpaLagu();
+// Peta: geser dengan satu jari, cubit untuk memperbesar
+addEventListener('DOMContentLoaded',()=>{if(!window.L)return;const el=$('#peta');new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
+  const m=L.map(el,{scrollWheelZoom:false}).setView(DATA.lokasi,16);L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);m.attributionControl.setPrefix('');
+  L.marker(DATA.lokasi,{alt:'Lokasi acara',icon:L.divIcon({className:'',iconSize:[34,44],iconAnchor:[17,43],popupAnchor:[0,-40],html:'<svg class="pin" viewBox="0 0 34 44"><path d="M17 43C17 43 32 26 32 16.500A15 15 0 0 0 2 16.500C2 26 17 43 17 43z" fill="#6a1a2c" stroke="#ecd0a0" stroke-width="2"/><circle cx="17" cy="16.500" r="5.500" fill="#ecd0a0"/></svg>'})}).addTo(m).bindPopup('Syarah &amp; Andrey<br>Gang Indah, Rantau Prapat');
+  $('#pusat').onclick=()=>m.setView(DATA.lokasi,16)},{rootMargin:'400px'}).observe(el)});
