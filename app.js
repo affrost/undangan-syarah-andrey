@@ -20,7 +20,7 @@ function tata(){const W=hero.clientWidth,H=hero.clientHeight;S=Math.max(W/1080,H
   const pw=Math.min(W*.84,860*S),pt=H*.17;Object.assign(pn.style,{width:pw+'px',left:(W-pw)/2+'px',top:pt+'px',height:H-pt+'px'});letak()}
 function letak(){const y=Math.min(scrollY,innerHeight);N.forEach(({l,o})=>{const m=MASUK[l.m]||[0,0];let dx=0,dy=0,z=1;if(!buka){dx=m[0]*S*1.6;dy=m[1]*S*1.6;if(l.m=='far'){z=1.7;dy=150*S}}dy+=y*(.5-(l.d||0));o.style.transform=`translate(${dx}px,${dy}px) rotate(${l.r||0}deg) scale(${(l.f?-1:1)*l.s*z},${l.s*z})`})}
 tata();addEventListener('resize',tata);let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;if(scrollY<innerHeight*1.1)letak()})},{passive:true});
-$('#bukaBtn').onclick=()=>{scrollTo(0,0);N.forEach(({l,o})=>o.style.transition=`transform ${l.m=='far'?4.2:2.4}s cubic-bezier(.16,.75,.2,1) ${l.t||0}s`);buka=1;B.classList.add('buka');letak();setTimeout(()=>N.forEach(({o})=>o.style.transition=''),5200)};
+$('#bukaBtn').onclick=()=>{putar();scrollTo(0,0);N.forEach(({l,o})=>o.style.transition=`transform ${l.m=='far'?4.2:2.4}s cubic-bezier(.16,.75,.2,1) ${l.t||0}s`);buka=1;B.classList.add('buka');letak();setTimeout(()=>N.forEach(({o})=>o.style.transition=''),5200)};
 new IntersectionObserver(e=>hero.classList.toggle('diam',!e[0].isIntersecting)).observe(hero);
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('tampak')),{threshold:.12});document.querySelectorAll('.muncul').forEach(e=>io.observe(e));
 // Hiasan bunga di tiap bagian: [bagian, aset, lebar px, posisi css, rotasi, balik]
@@ -39,3 +39,21 @@ $('#f').onsubmit=async e=>{e.preventDefault();const b=$('#f button'),st=$('#stat
 const kunci=new URLSearchParams(location.search).get('k');
 async function bukaNomor(){if(!kunci||!crypto.subtle)return[];try{const[s,i,c]=DATA.terkunci.split('.').map(x=>Uint8Array.from(atob(x),q=>q.charCodeAt())),b=await crypto.subtle.importKey('raw',new TextEncoder().encode(kunci),'PBKDF2',false,['deriveKey']),K=await crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:200000,hash:'SHA-256'},b,{name:'AES-GCM',length:256},false,['decrypt']);return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:i},K,c)))}catch{return[]}}
 bukaNomor().then(no=>DATA.rekening.forEach((nama,i)=>{const n=no[i],k=document.createElement('div');k.innerHTML='<div class="kartu"><div class="bank"><span>BANK BRI</span><span>Debit</span></div><div class="chip"></div><p class="no"></p><p class="an"></p></div><button class="salin" type="button"></button>';k.querySelector('.no').textContent=n||'•••• •• •••••• •• •';k.querySelector('.an').textContent='a.n. '+nama;const b=k.querySelector('button');b.textContent=n?'Salin Nomor':'Nomor ada di link undanganmu';b.disabled=!n;b.onclick=async()=>{try{await navigator.clipboard.writeText(n.replace(/\D/g,''));b.textContent='Tersalin'}catch{b.textContent=n}setTimeout(()=>b.textContent='Salin Nomor',2000)};$('#kartu').append(k)}));
+
+// Lagu: pemutar resmi YouTube, mulai saat "Buka Undangan" ditekan
+let yt=null,siap=0,mau=0;const tm=$('#musik');
+function putar(){mau=1;if(siap){yt.unMute();yt.setVolume(60);yt.playVideo()}}
+function hening(){mau=0;if(siap)yt.pauseVideo()}
+function tandai(on){tm.setAttribute('aria-pressed',on);tm.setAttribute('aria-label',on?'Matikan lagu':'Putar lagu')}
+if(DATA.lagu){
+  window.onYouTubeIframeAPIReady=()=>{yt=new YT.Player('pemutar',{host:'https://www.youtube-nocookie.com',videoId:DATA.lagu,playerVars:{playsinline:1,rel:0},events:{
+    onReady:()=>{siap=1;if(mau)putar()},
+    onStateChange:e=>{if(e.data==0&&mau){yt.seekTo(0);yt.playVideo()}else if(e.data==1){mau=1;tandai(true)}else if(e.data==2)tandai(false)},
+    onError:()=>{$('#lagu').hidden=true;tm.hidden=true;tm.style.display='none'}}})};
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{$('#lagu').hidden=true;tm.style.display='none'};document.head.append(s);
+  tm.onclick=()=>{if(tm.getAttribute('aria-pressed')=='true')return hening();putar();
+    // Beberapa HP hanya mengizinkan lagu diputar dari pemutarnya langsung
+    setTimeout(()=>{if(mau&&tm.getAttribute('aria-pressed')!='true')$('#lagu').scrollIntoView({block:'center'})},2500)};
+  // Berhenti saat tamu pindah aplikasi, lanjut saat kembali
+  let jeda=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){jeda=tm.getAttribute('aria-pressed')=='true';if(jeda)yt.pauseVideo()}else if(jeda){jeda=0;yt.playVideo()}});
+}else{$('#lagu').hidden=true;tm.style.display='none'}
