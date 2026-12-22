@@ -1,6 +1,6 @@
 // ====== ISI CERITA KAMI ======  g = jumlah lapisan gambar, dialog = balon percakapan
 const CERITA=[
-{n:"kenalan",g:0,kapan:"Tahun 2024",judul:"Awal Perkenalan",teks:"Rumah kami ternyata berdekatan. Lewat Mama Syarah, Andrey akhirnya mengenal putrinya. Sejak saat itu, Andrey yang lebih dulu ingin mengenalnya lebih jauh."},
+{n:"kenalan",g:0,kapan:"Tahun 2024",judul:"Pandangan Pertama",teks:"Suatu hari, Andrey tidak sengaja melihat Syarah lewat di depan rumahnya. Ia jatuh cinta pada pandangan pertama. Sejak saat itu, Andrey ingin mengenalnya lebih jauh."},
 {n:"kucing",g:0,kapan:"Awal kedekatan kami",judul:"Berawal dari Kucing",teks:"Andrey bercerita tentang Odette, kucingnya yang berbulu lebat. Syarah suka sekali kucing, jadi obrolan kami terus berlanjut. Kini Odette sudah tiada, tapi ia selalu jadi bagian cerita kami."},
 {n:"jarak",g:0,kapan:"Masih di tahun 2024",judul:"Rantau Prapat dan Aceh",teks:"Syarah masih kuliah di Universitas Malikussaleh. Sekitar delapan bulan kami saling menjaga dari jauh, dan berkumpul bersama keluarganya saat ia pulang."},
 {n:"sendiri",g:0,kapan:"Tahun 2025",judul:"Berjalan Masing-Masing",teks:"Kami sempat menempuh jalan sendiri-sendiri. Setahun lebih itu memberi kami waktu untuk tumbuh dan lebih siap."},
