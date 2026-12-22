@@ -9,8 +9,8 @@ function lapis(l){const[w,h,ax,ay]=ASET[l.n],o=document.createElement('div'),im=
   if(l.w){const g=document.createElement('div');g.className='goyang';g.style.cssText=`height:100%;transform-origin:${ax/w*100}% ${ay/h*100}%;--g:${l.w*.85}deg;--d:${(4.2+acak()*3).toFixed(2)}s;--j:${(-acak()*9).toFixed(2)}s`;g.append(im);o.append(g)}else o.append(im);
   o.style.transformOrigin=`${ax/w*100}% ${ay/h*100}%`;ad.append(o);N.push({l,o,w,h,ax,ay});return o}
 LAYER.slice(0,PANEL_AT).forEach(lapis);
-const pn=document.createElement('div');pn.id='panel';pn.className='l';pn.style.cssText='background:url(aset-panel-lengkung.webp) center top/100% 100%';ad.append(pn);
-const jd=document.createElement('div');jd.id='judul';jd.innerHTML='<p>Undangan Pernikahan</p><p class="nm">Syarah<i>&amp;</i>Andrey</p><p>Sabtu, 15 Mei 2027</p>';ad.append(jd);
+const pn=document.createElement('div');pn.id='panel';pn.className='l';pn.style.cssText='background:url(aset-panel-lengkung.webp) center top/100% 100%';const pp=document.createElement('div');pp.id='papan';ad.append(pp);pp.append(pn);
+const jd=document.createElement('div');jd.id='judul';jd.innerHTML='<p>Undangan Pernikahan</p><p class="nm">Syarah<i>&amp;</i>Andrey</p><p>Sabtu, 15 Mei 2027</p>';pp.append(jd);
 const tr=document.createElement('div');tr.id='turun';tr.innerHTML='<i></i><span>Scroll down</span>';hero.append(tr);
 LAYER.slice(PANEL_AT).forEach(lapis);
 // kanvas karakter: di depan bunga samping, di belakang bunga tengah
@@ -21,8 +21,8 @@ const MASUK={L:[-520,40],R:[520,40],B:[0,420],T:[0,-420],cl:[-160,0]};
 function tata(){const W=hero.clientWidth,H=hero.clientHeight;S=Math.max(W/1080,H/1920);const kx=W/S/1080;
   N.forEach(q=>{const{l,o,w,h,ax,ay}=q,x=W/2+(l.x-540)*kx*S,y=H-(1920-l.y)*S;o.style.width=w*S+'px';o.style.height=h*S+'px';o.style.left=x-ax*S+'px';o.style.top=y-ay*S+'px'});
   const pw=Math.min(W*.84,860*S),pt=H*.17;Object.assign(pn.style,{width:pw+'px',left:(W-pw)/2+'px',top:pt+'px',height:H-pt+'px'});letak()}
-function letak(){const y=Math.min(scrollY,innerHeight);N.forEach(({l,o})=>{const m=MASUK[l.m]||[0,0];let dx=0,dy=0,z=1;if(!buka){dx=m[0]*S*1.6;dy=m[1]*S*1.6;if(l.m=='far'){z=1.7;dy=150*S}}dy+=y*(.5-(l.d||0));o.style.transform=`translate(${dx}px,${dy}px) rotate(${l.r||0}deg) scale(${(l.f?-1:1)*l.s*z},${l.s*z})`})}
-tata();addEventListener('resize',tata);let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;if(scrollY<innerHeight*1.1)letak()})},{passive:true});
+function letak(){const y=0,G=maju01();N.forEach(({l,o})=>{const m=MASUK[l.m]||[0,0];let dx=0,dy=0,z=1;if(!buka){dx=m[0]*S*1.6;dy=m[1]*S*1.6;if(l.m=='far'){z=1.7;dy=150*S}}dy+=y*(.5-(l.d||0));if(buka){if(l.m=='L')dx-=G*70*S;else if(l.m=='R')dx+=G*70*S;else if(l.m=='far'){dy+=G*60*S;z*=1+G*.12}else if(l.m=='B')dy+=G*120*S;else if(l.m=='T')dy-=G*50*S}o.style.transform=`translate(${dx}px,${dy}px) rotate(${l.r||0}deg) scale(${(l.f?-1:1)*l.s*z},${l.s*z})`})}
+tata();addEventListener('resize',tata);let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;if(scrollY<innerHeight*2)letak()})},{passive:true});
 $('#bukaBtn').onclick=()=>{putar();scrollTo(0,0);N.forEach(({l,o})=>o.style.transition=`transform ${l.m=='far'?4.2:2.4}s cubic-bezier(.16,.75,.2,1) ${l.t||0}s`);buka=1;B.classList.add('buka');mulaiTekuk();letak();setTimeout(()=>N.forEach(({o})=>o.style.transition=''),5200)};
 new IntersectionObserver(e=>hero.classList.toggle('diam',!e[0].isIntersecting)).observe(hero);
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('tampak')),{threshold:.12});document.querySelectorAll('.muncul').forEach(e=>io.observe(e));
@@ -37,10 +37,14 @@ const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.cla
 // Berdua: berdiri tegak, masuk dari luar layar ke pinggir, lalu tubuhnya menekuk ke tengah (seperti puppet pin)
 const rad=Math.PI/180,mulus=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},pantul=x=>{x=Math.max(0,Math.min(1,x));const c=1.4;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 // uk: ukuran gambar, cx: sumbu tubuh, leher: tinggi leher (0 bawah - 1 atas), arah: 1 condong ke kanan, -1 ke kiri
-const SOSOK=[{src:'aset-condong-andrey.webp',uk:[798,1010],cx:386,leher:.565,kepala:260,arah:1,badan:29,tengok:19,x:.35,dasar:12},{src:'aset-condong-syarah.webp',uk:[686,1060],cx:346,leher:.66,kepala:232,arah:-1,badan:27,tengok:19,x:.655,dasar:52}];
+const SOSOK=[{src:'aset-condong-andrey.webp',uk:[766,1265],tg:1010,cx:367,leher:.593,kepala:248,arah:1,badan:29,tengok:19,x:.35,dasar:12},{src:'aset-condong-syarah.webp',uk:[625,1173],tg:1060,cx:307,leher:.69,kepala:203,arah:-1,badan:27,tengok:19,x:.655,dasar:52}];
+// gerak mengikuti gulir: 0 = halaman pertama, 1 = karakter besar di tengah
+let gl0=0;function maju01(){return buka?mulus(scrollY/(innerHeight*.72)):0}
+function gerakGulir(){const t=maju01();gl0+=(t-gl0)*.16;if(Math.abs(t-gl0)<.0006)gl0=t;const g=gl0,H=hero.clientHeight;pp.style.transform=g?`translateY(${g*H*.2}px) scale(${1-g*.62})`:'';pp.style.opacity=1-mulus((g-.4)/.28);harap.style.opacity=mulus((g-.45)/.45);harap.firstChild.style.transform=`translateY(${(1-mulus((g-.45)/.5))*22}px)`}
+const harap=$('#harap');
 let tkT0=0,tkAda=1,tkGL=null;
 function tulang(o,s,baris,k){// posisi dan sudut tiap ruas dari bawah ke atas
-  const L=o.uk[1]*s,ds=L/baris,r=[];let x=0,y=0;for(let i=0;i<=baris;i++){const u=i/baris,a=o.arah*rad*(o.badan*k.badan*mulus(u/(o.leher*.95))+o.tengok*k.kepala*mulus((u-o.leher+.09)/.17));r.push([x,y,a]);x+=Math.sin(a)*ds;y-=Math.cos(a)*ds}return r}
+  const L=o.uk[1]*s,ds=L/baris,r=[];let x=0,y=0;for(let i=0;i<=baris;i++){const u=(i/baris*o.uk[1]-(o.uk[1]-o.tg))/o.tg,a=o.arah*rad*(o.badan*k.badan*mulus(u/(o.leher*.95))+o.tengok*k.kepala*mulus((u-o.leher+.09)/.17));r.push([x,y,a]);x+=Math.sin(a)*ds;y-=Math.cos(a)*ds}return r}
 function siapTekuk(){const gl=kv.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:true});if(!gl)return null;const sh=(t,c)=>{const q=gl.createShader(t);gl.shaderSource(q,c);gl.compileShader(q);return q},p=gl.createProgram();
   gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec4 v;uniform vec2 u;varying vec2 t;void main(){t=v.zw;gl_Position=vec4(v.x/u.x*2.-1.,1.-v.y/u.y*2.,0,1);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec2 t;uniform sampler2D g;void main(){gl_FragColor=texture2D(g,t);}'));gl.linkProgram(p);gl.useProgram(p);
   const B0=60,K=6,ix=[];for(let i=0;i<B0;i++)for(let j=0;j<K;j++){const n=i*(K+1)+j;ix.push(n,n+1,n+K+1,n+1,n+K+2,n+K+1)}
@@ -52,10 +56,10 @@ const diamkan=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function gambarTekuk(t){const g=tkGL;if(!g)return;const{gl,B0,K,d}=g,W=hero.clientWidth,H=hero.clientHeight,dp=Math.min(2,devicePixelRatio||1);if(kv.width!=Math.round(W*dp)||kv.height!=Math.round(H*dp)){kv.width=Math.round(W*dp);kv.height=Math.round(H*dp)}gl.viewport(0,0,kv.width,kv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform2f(g.u,W,H);
   const s=Math.min(W*.00096,H*.00049);SOSOK.forEach((o,n)=>{if(!o.tx)return;const jd=n*.18,masuk=pantul((t-jd)/1.25),q=(t-1.95-jd)/1.35,ancang=-.09*Math.sin(Math.PI*Math.max(0,Math.min(1,(t-1.6-jd)/.5))),k0=q<=0?0:pantul(q),hidup=mulus((t-3.6)/1),ay=Math.sin((t-3.6)*1.25+n)*hidup;
     const k={badan:k0+ancang+ay*.035,kepala:(q-.12<=0?0:pantul((q-.12)/.95))+ancang*.6+ay*.05},akhir=tulang(o,s,40,{badan:1,kepala:1}),kp=akhir[Math.round(40*(1-o.kepala/o.uk[1]))][0];
-    const x1=W*o.x-kp,x0=o.arah>0?-o.uk[0]*s*.62:W+o.uk[0]*s*.62,bx=x0+(x1-x0)*masuk,lang=(1-Math.min(1,Math.max(0,(t-jd)/1.25))),by=H+o.dasar*s/.36-Math.abs(Math.sin((t-jd)*8.5))*7*lang,sp=tulang(o,s,B0,k);
-    let i=0;for(let r=0;r<=B0;r++){const[px,py,a]=sp[r],ca=Math.cos(a),sa=Math.sin(a);for(let c=0;c<=K;c++){const ox=(c/K*o.uk[0]-o.cx)*s;d[i++]=bx+px+ox*ca;d[i++]=by+py+ox*sa;d[i++]=c/K;d[i++]=1-r/B0}}
+    const x1=W*o.x-kp,x0=o.arah>0?-o.uk[0]*s*.62:W+o.uk[0]*s*.62,bx=x0+(x1-x0)*masuk,lang=(1-Math.min(1,Math.max(0,(t-jd)/1.25))),by=H+o.dasar*s/.36+(o.uk[1]-o.tg)*s-Math.abs(Math.sin((t-jd)*8.5))*7*lang,sp=tulang(o,s,B0,k);
+    const zm=1+gl0*.36,ang=gl0*H*.075;let i=0;for(let r=0;r<=B0;r++){const[px,py,a]=sp[r],ca=Math.cos(a),sa=Math.sin(a);for(let c=0;c<=K;c++){const ox=(c/K*o.uk[0]-o.cx)*s;d[i++]=W/2+(bx+px+ox*ca-W/2)*zm;d[i++]=H+(by+py+ox*sa-H)*zm-ang;d[i++]=c/K;d[i++]=1-r/B0}}
     gl.bindTexture(gl.TEXTURE_2D,o.tx);gl.bufferData(gl.ARRAY_BUFFER,d,gl.DYNAMIC_DRAW);gl.drawElements(gl.TRIANGLES,g.n,gl.UNSIGNED_SHORT,0)})}
-function mulaiTekuk(){tkT0=performance.now()+(diamkan?-9e3:5700);setTimeout(()=>B.classList.add('condong'),diamkan?0:7700);(function f(){const t=(performance.now()-tkT0)/1e3;if(tkAda&&t>-.1)gambarTekuk(diamkan?9:t);requestAnimationFrame(f)})()}
+function mulaiTekuk(){tkT0=performance.now()+(diamkan?-9e3:5700);setTimeout(()=>B.classList.add('condong'),diamkan?0:7700);(function f(){const t=(performance.now()-tkT0)/1e3;if(tkAda)gerakGulir();if(tkAda&&t>-.1)gambarTekuk(diamkan?9:t);requestAnimationFrame(f)})()}
 new IntersectionObserver(e=>tkAda=e[0].isIntersecting).observe(hero);
 // Hitung mundur
 const H0=new Date('2027-05-15T00:00:00+07:00');(function h(){let s=Math.max(0,(H0-Date.now())/1e3|0);$('#hit').innerHTML=[['Hari',86400],['Jam',3600],['Menit',60],['Detik',1]].map(([n,d])=>{const v=s/d|0;s%=d;return`<div><b>${v}</b>${n}</div>`}).join('');setTimeout(h,1000)})();
