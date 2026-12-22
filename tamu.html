@@ -1,20 +1,39 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Pembuat link tamu</title><style>
-@font-face{font-family:Marcellus;src:url(huruf-marcellus.woff2)}*{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#3a1a21;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 18px 80px}h1{font:400 32px/1.15 Marcellus,serif;color:#6a1a2c;margin:0 0 8px}label{font-weight:600;display:block;margin:22px 0 6px}textarea{width:100%;font:16px/1.5 inherit;padding:14px;border:1px solid #b9a58c;border-radius:14px;background:#fff;color:inherit}#d{height:180px}#t{height:190px}ul{list-style:none;padding:0;margin:26px 0}li{background:#fff;border:1px solid #e0d2bf;border-radius:16px;padding:16px;margin-bottom:10px;display:grid;gap:10px}li.ok{background:#e3eee5}b{font-size:18px}small{word-break:break-all;color:#6d5a4c;font-size:14px}.b{display:flex;gap:8px;flex-wrap:wrap}a,button{font:600 15px/1 inherit;font-family:inherit;border:0;border-radius:99px;padding:14px 18px;min-height:44px;background:#6a1a2c;color:#fff;text-decoration:none;cursor:pointer}a.w{background:#1c7a4a}a.o{background:#ecd9b8;color:#3a1a21}</style></head><body><main>
-<h1>Pembuat link tamu</h1><p>Tempel daftar tamu, satu baris satu tamu. Nomor WhatsApp boleh ditambahkan setelah koma. Daftar ini hanya tersimpan di browser kamu.</p>
-<label for="d">Daftar tamu</label><textarea id="d" placeholder="Budi Santoso, 081234567890&#10;Ibu Rina dan Keluarga"></textarea>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><title>Kirim undangan</title><style>
+@font-face{font-family:Marcellus;src:url(huruf-marcellus.woff2)}*{box-sizing:border-box}body{margin:0;background:#fbf6ec;color:#3a1a21;font:17px/1.5 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:32px 18px 80px}h1{font:400 32px/1.15 Marcellus,serif;color:#6a1a2c;margin:0 0 8px}label{font-weight:600;display:block;margin:22px 0 6px}textarea{width:100%;font:16px/1.5 system-ui,sans-serif;padding:14px;border:1px solid #b9a58c;border-radius:14px;background:#fff;color:inherit}#d{height:190px}#t{height:330px}ul{list-style:none;padding:0;margin:14px 0}li{background:#fff;border:1px solid #e0d2bf;border-radius:16px;padding:16px;margin-bottom:10px;display:grid;gap:10px}li.ok{background:#e3eee5}b{font-size:18px}small{word-break:break-all;color:#6d5a4c;font-size:14px}.b{display:flex;gap:8px;flex-wrap:wrap}.b a,button{display:inline-flex;align-items:center;font:600 15px/1 system-ui,sans-serif;border:0;border-radius:99px;padding:14px 18px;min-height:44px;background:#6a1a2c;color:#fff;text-decoration:none;cursor:pointer}.b a.w{background:#1c7a4a}.b a.o,button.o{background:#ecd9b8;color:#3a1a21}#r{position:sticky;top:0;background:#fbf6ec;padding:12px 0;font-weight:600;z-index:2;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+</style></head><body><main>
+<h1>Kirim undangan</h1><p>Tempel daftar dari WhatsApp apa adanya, satu baris satu tamu. Nomor urut akan dibuang sendiri, dan nomor WhatsApp boleh ditulis di belakang nama. Daftar ini hanya tersimpan di browser kamu.</p>
+<label for="d">Daftar tamu</label><textarea id="d" placeholder="1. Bapak Budi Santoso 081234567890&#10;2. Ibu Rina dan Keluarga"></textarea>
 <label for="t">Isi pesan ({nama} dan {link} terisi otomatis)</label><textarea id="t">Assalamu'alaikum warahmatullahi wabarakatuh
 
-Kepada Yth. {nama}
+Kepada Yth.
+*{nama}*
 
-Dengan memohon rahmat Allah, kami mengundang Anda hadir di pernikahan kami, Andrey & Syarah, pada Sabtu, 15 Mei 2027.
+Dengan memohon rahmat dan rida Allah, kami mengundang Bapak/Ibu/Saudara/i untuk hadir di pernikahan kami:
+
+*Andrey & Syarah*
+
+Sabtu, 15 Mei 2027
+Akad Nikah: 09.00 WIB
+Resepsi: 10.00 sampai 21.00 WIB
+Jalan Pasar Lama, Gang Indah, Rantau Prapat
 
 Undangan lengkap:
 {link}
 
-Terima kasih atas doa dan kehadirannya.</textarea>
+Merupakan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum warahmatullahi wabarakatuh
+
+Andrey & Syarah beserta keluarga</textarea>
+<div id="r"><span id="j"></span><button class="o" id="s" type="button">Sembunyikan yang sudah dikirim</button></div>
 <ul id="u"></ul></main><script>
-const $=i=>document.getElementById(i),S={g:k=>{try{return localStorage.getItem(k)}catch{}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};if(S.g('d'))$('d').value=S.g('d');if(S.g('t'))$('t').value=S.g('t');
-const K=new URLSearchParams(location.search).get('k')||S.g('k')||'';if(K)S.s('k',K);const dasar=new URL('./',location.href).href;
-function r(){S.s('d',$('d').value);S.s('t',$('t').value);$('u').textContent='';$('d').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?)[,;\t]\s*([+\d][\d\s-]{7,})$/),n=(m?m[1]:x).trim(),w=m?m[2].replace(/\D/g,'').replace(/^0/,'62'):'',l=dasar+'?'+encodeURIComponent(n.replace(/\s+/g,'-')).replace(/%2C/g,',')+(K?'&'+K:''),p=$('t').value.replaceAll('{nama}',n).replaceAll('{link}',l),li=document.createElement('li');
-li.innerHTML='<b></b><small></small><div class="b"><a class="w" target="_blank" rel="noopener">Kirim WhatsApp</a><button>Salin pesan</button><a class="o" target="_blank" rel="noopener">Lihat undangan</a></div>';li.querySelector('b').textContent=n;li.querySelector('small').textContent=l;const[a,o]=li.querySelectorAll('a');a.href='https://wa.me/'+w+'?text='+encodeURIComponent(p);o.href=l;a.onclick=()=>li.classList.add('ok');li.querySelector('button').onclick=async e=>{await navigator.clipboard.writeText(p);e.target.textContent='Tersalin'};$('u').append(li)})}
-$('d').oninput=$('t').oninput=r;r()</script></body></html>
+const $=i=>document.getElementById(i),S={g:k=>{try{return localStorage.getItem(k)}catch{}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};if(S.g('d'))$('d').value=S.g('d');if(S.g('pesan3'))$('t').value=S.g('pesan3');
+let sudah={},umpet=0;try{sudah=JSON.parse(S.g('sudah')||'{}')}catch{}
+const dasar=new URL('./',location.href).href;
+// "1. Pak Budi, 0812-3456-7890" menjadi nama dan nomor
+function urai(x){x=x.replace(/[\u200b-\u200f\u202a-\u202e\u2060-\u2069]/g,'').replace(/^\s*(?:\d{1,4}\s*[.)\-]|[-*•▪✅✔️☑️]+)\s*/u,'').trim();const m=x.match(/^(.*?)[\s,;:(\-]*((?:\+?62|0)[\s-]*8[\d\s\-.]{7,16})\)?\s*$/),n=(m?m[1]:x).replace(/[*_~]/g,'').replace(/\s*&\s*/g,' dan ').replace(/\s+/g,' ').trim();return{n,w:m?m[2].replace(/\D/g,'').replace(/^0/,'62'):''}}
+const link=n=>dasar+'?'+n.replace(/[()?#=%"<>]/g,'').trim().split(' ').map(encodeURIComponent).join('-').replace(/%2C/g,',').replace(/%2F/g,'/');
+function r(){S.s('d',$('d').value);S.s('pesan3',$('t').value);$('u').textContent='';const L=$('d').value.split('\n').map(urai).filter(x=>x.n);let k=0;L.forEach(({n,w})=>{const l=link(n),p=$('t').value.replaceAll('{nama}',n).replaceAll('{link}',l),li=document.createElement('li'),tandai=v=>{if(v)sudah[l]=1;else delete sudah[l];S.s('sudah',JSON.stringify(sudah));li.classList.toggle('ok',!!v);c.textContent=v?'Batal tandai':'Tandai sudah';hitung()};
+li.innerHTML='<b></b><small></small><div class="b"><a class="w" target="_blank" rel="noopener"></a><button type="button">Salin pesan</button><a class="o" target="_blank" rel="noopener">Lihat undangan</a><button type="button" class="o"></button></div>';li.querySelector('b').textContent=n;li.querySelector('small').textContent=l.replace('https://','')+(w?'  ·  +'+w:'  ·  tanpa nomor, pilih kontak di WhatsApp');const[a,o]=li.querySelectorAll('a'),[s,c]=li.querySelectorAll('button');a.textContent='Kirim WhatsApp';a.href='https://wa.me/'+w+'?text='+encodeURIComponent(p);o.href=l;a.onclick=()=>tandai(1);s.onclick=async()=>{await navigator.clipboard.writeText(p);s.textContent='Tersalin'};c.onclick=()=>tandai(!sudah[l]);li.classList.toggle('ok',!!sudah[l]);c.textContent=sudah[l]?'Batal tandai':'Tandai sudah';if(umpet&&sudah[l])li.hidden=true,li.style.display='none';$('u').append(li)});
+function hitung(){const b=L.filter(x=>sudah[link(x.n)]).length;$('j').textContent=L.length?b+' dari '+L.length+' tamu sudah dikirim':'Belum ada tamu'}hitung()}
+$('d').oninput=$('t').oninput=r;$('s').onclick=()=>{umpet=!umpet;$('s').textContent=umpet?'Tampilkan semua':'Sembunyikan yang sudah dikirim';r()};r()</script></body></html>
