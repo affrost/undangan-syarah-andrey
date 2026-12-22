@@ -6,7 +6,7 @@
 
 Kepada Yth. {nama}
 
-Dengan memohon rahmat Allah, kami mengundang Anda hadir di pernikahan kami, Syarah & Andrey, pada Sabtu, 15 Mei 2027.
+Dengan memohon rahmat Allah, kami mengundang Anda hadir di pernikahan kami, Andrey & Syarah, pada Sabtu, 15 Mei 2027.
 
 Undangan lengkap:
 {link}
@@ -15,6 +15,6 @@ Terima kasih atas doa dan kehadirannya.</textarea>
 <ul id="u"></ul></main><script>
 const $=i=>document.getElementById(i),S={g:k=>{try{return localStorage.getItem(k)}catch{}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch{}}};if(S.g('d'))$('d').value=S.g('d');if(S.g('t'))$('t').value=S.g('t');
 const K=new URLSearchParams(location.search).get('k')||S.g('k')||'';if(K)S.s('k',K);const dasar=new URL('./',location.href).href;
-function r(){S.s('d',$('d').value);S.s('t',$('t').value);$('u').textContent='';$('d').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?)[,;\t]\s*([+\d][\d\s-]{7,})$/),n=(m?m[1]:x).trim(),w=m?m[2].replace(/\D/g,'').replace(/^0/,'62'):'',l=dasar+'?to='+encodeURIComponent(n).replace(/%20/g,'+')+(K?'&k='+K:''),p=$('t').value.replaceAll('{nama}',n).replaceAll('{link}',l),li=document.createElement('li');
+function r(){S.s('d',$('d').value);S.s('t',$('t').value);$('u').textContent='';$('d').value.split('\n').map(x=>x.trim()).filter(Boolean).forEach(x=>{const m=x.match(/^(.*?)[,;\t]\s*([+\d][\d\s-]{7,})$/),n=(m?m[1]:x).trim(),w=m?m[2].replace(/\D/g,'').replace(/^0/,'62'):'',l=dasar+'?'+encodeURIComponent(n.replace(/\s+/g,'-')).replace(/%2C/g,',')+(K?'&'+K:''),p=$('t').value.replaceAll('{nama}',n).replaceAll('{link}',l),li=document.createElement('li');
 li.innerHTML='<b></b><small></small><div class="b"><a class="w" target="_blank" rel="noopener">Kirim WhatsApp</a><button>Salin pesan</button><a class="o" target="_blank" rel="noopener">Lihat undangan</a></div>';li.querySelector('b').textContent=n;li.querySelector('small').textContent=l;const[a,o]=li.querySelectorAll('a');a.href='https://wa.me/'+w+'?text='+encodeURIComponent(p);o.href=l;a.onclick=()=>li.classList.add('ok');li.querySelector('button').onclick=async e=>{await navigator.clipboard.writeText(p);e.target.textContent='Tersalin'};$('u').append(li)})}
 $('d').oninput=$('t').oninput=r;r()</script></body></html>
