@@ -10,8 +10,10 @@ function lapis(l){const[w,h,ax,ay]=ASET[l.n],o=document.createElement('div'),im=
   o.style.transformOrigin=`${ax/w*100}% ${ay/h*100}%`;ad.append(o);N.push({l,o,w,h,ax,ay});return o}
 LAYER.slice(0,PANEL_AT).forEach(lapis);
 const pn=document.createElement('div');pn.id='panel';pn.className='l';pn.style.cssText='background:url(aset-panel-lengkung.webp) center top/100% 100%';ad.append(pn);
-const jd=document.createElement('div');jd.id='judul';jd.innerHTML='<p>Undangan Pernikahan</p><p class="nm">Syarah<i>&amp;</i>Andrey</p><p>Sabtu, 15 Mei 2027</p><div id="turun"></div>';ad.append(jd);
+const jd=document.createElement('div');jd.id='judul';jd.innerHTML='<p>Undangan Pernikahan</p><p class="nm">Syarah<i>&amp;</i>Andrey</p><p>Sabtu, 15 Mei 2027</p>';ad.append(jd);
+const tr=document.createElement('div');tr.id='turun';hero.append(tr);
 LAYER.slice(PANEL_AT).forEach(lapis);
+N[N.length-5].o.before(...document.querySelectorAll('.condong'));
 for(let i=0;i<11;i++){const k=new Image();k.src=`aset-kelopak-${i%3?1:2}.webp`;k.alt='';k.className='kel';k.style.cssText=`left:${acak()*100}%;top:0;--d:${9+acak()*8}s;--j:${-acak()*16}s;--x:${(acak()-.3)*160}px;--r:${(acak()-.5)*900}deg`;ad.append(k)}
 let S=1,buka=0;
 const MASUK={L:[-520,40],R:[520,40],B:[0,420],T:[0,-420],cl:[-160,0]};
@@ -20,8 +22,6 @@ function tata(){const W=hero.clientWidth,H=hero.clientHeight;S=Math.max(W/1080,H
   const pw=Math.min(W*.84,860*S),pt=H*.17;Object.assign(pn.style,{width:pw+'px',left:(W-pw)/2+'px',top:pt+'px',height:H-pt+'px'});letak()}
 function letak(){const y=Math.min(scrollY,innerHeight);N.forEach(({l,o})=>{const m=MASUK[l.m]||[0,0];let dx=0,dy=0,z=1;if(!buka){dx=m[0]*S*1.6;dy=m[1]*S*1.6;if(l.m=='far'){z=1.7;dy=150*S}}dy+=y*(.5-(l.d||0));o.style.transform=`translate(${dx}px,${dy}px) rotate(${l.r||0}deg) scale(${(l.f?-1:1)*l.s*z},${l.s*z})`})}
 tata();addEventListener('resize',tata);let tk=0;addEventListener('scroll',()=>{if(!tk)tk=requestAnimationFrame(()=>{tk=0;if(scrollY<innerHeight*1.1)letak()})},{passive:true});
-// Sampul mulai bergerak setelah gambarnya siap (paling lama 3 detik)
-Promise.race([Promise.all([...document.querySelectorAll('.condong img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3000))]).then(()=>B.classList.add('mulai'));
 $('#bukaBtn').onclick=()=>{putar();scrollTo(0,0);N.forEach(({l,o})=>o.style.transition=`transform ${l.m=='far'?4.2:2.4}s cubic-bezier(.16,.75,.2,1) ${l.t||0}s`);buka=1;B.classList.add('buka');letak();setTimeout(()=>N.forEach(({o})=>o.style.transition=''),5200)};
 new IntersectionObserver(e=>hero.classList.toggle('diam',!e[0].isIntersecting)).observe(hero);
 const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('tampak')),{threshold:.12});document.querySelectorAll('.muncul').forEach(e=>io.observe(e));
