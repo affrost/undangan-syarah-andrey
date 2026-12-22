@@ -1,7 +1,7 @@
 // ====== UBAH DATA UNDANGAN DI SINI ======
 const DATA = {
-  // Musik latar: ganti "berkas" dengan nama file lagu di folder ini (misalnya "lagu.mp3"), lalu ubah judulnya
-  musik: { berkas: "musik-pengiring.mp3", judul: "Musik Pengiring", oleh: "Piano" },
+  // Musik latar: nama file lagu di folder ini, judul, dan penyanyinya
+  musik: { berkas: "lagu.m4a", judul: "Starting Over Again", oleh: "Natalie Cole" },
   // Titik lokasi acara (lintang, bujur)
   lokasi: [2.0811003, 99.8376089],
   // RSVP: alamat Google Form dan kode kolomnya (jawaban masuk ke Google Sheets)
